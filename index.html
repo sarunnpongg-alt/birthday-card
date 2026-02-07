@@ -1,0 +1,171 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wish For You</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Georgia", serif;
+}
+
+body {
+  background: #efe6d6;
+  color: #1a3b5d;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 600px;
+  padding: 30px;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #1a3b5d;
+  color: #efe6d6;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #2f5f8f;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Question section */
+.question h2 {
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+/* Paper card */
+.paper {
+  background: #fff8e1;
+  border: 2px solid #1a3b5d;
+  border-radius: 10px;
+  padding: 25px;
+  font-size: 1.2em;
+  line-height: 1.6;
+  display: none;
+  cursor: pointer;
+}
+
+/* Falling hearts */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+  <!-- FIRST PAGE -->
+  <div id="firstPage">
+    <h1>Happy Birthday, my handsome💋</h1>
+    <button id="startBtn">Click to get my wish 😚</button>
+  </div>
+
+  <!-- QUESTION PAGE -->
+  <div id="questionPage" class=" hidden question">
+        <!-- PHOTO -->
+  <img src="photo.jpg" alt="Us"
+       style="width:100%; border-radius:12px; margin-bottom:15px;">
+    <h2>Do you want to see my wish?</h2>
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 🥺 </button>
+  </div>
+
+  <!-- PAPER -->
+  <div id="paper" class="paper">
+    <p><strong>My love,</strong></p>
+    <p>
+       May this special day bring you endless happiness, love, and everything you've ever wished for.
+       And I hope your love is only for me and your eyes stay only on me🙄❤️ 
+    </p>
+    <p>
+      Being with bong these past few weeks has been full of laughter and silly moment that brought oun so many smile and warm 
+      Feeling😚💕and even a few little tears😊
+    </p>
+    <p>Love you sorahpong hehheehehehehe🤍</p>
+  </div>
+
+</div>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const firstPage = document.getElementById("firstPage");
+const questionPage = document.getElementById("questionPage");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const paper = document.getElementById("paper");
+const music = document.getElementById("music");
+
+startBtn.onclick = () => {
+  firstPage.style.display = "none";
+  questionPage.classList.remove("hidden");
+  music.play().catch(()=>{});
+};
+
+noBtn.onclick = () => {
+  alert("Are you sureeeeee np jit?😣🤍");
+};
+
+yesBtn.onclick = () => {
+  questionPage.style.display = "none";
+  paper.style.display = "block";
+  startHearts();
+};
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "✨" : "⭐️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
